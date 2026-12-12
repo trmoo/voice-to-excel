@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- © 2026 티쳐무 · 모든 권리 보유 — 녹음 → 엑셀 받아쓰기 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>녹음 → 엑셀 받아쓰기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">🎙️</span>
+    <div>
+      <h1>녹음 → 엑셀 받아쓰기</h1>
+      <p class="sub">폴더째 고르면 녹음을 한꺼번에 글로 바꿔 엑셀 한 파일에 모읍니다 · <b>녹음은 이 PC 밖으로 나가지 않습니다</b></p>
+    </div>
+  </div>
+  <button id="quit" class="ghost" title="서버를 끄고 이 창을 닫습니다">끝내기</button>
+</header>
+
+<main>
+  <!-- ① 폴더 고르기 -->
+  <section class="card" id="step1">
+    <h2><span class="num">1</span> 녹음 폴더 고르기</h2>
+    <div class="row">
+      <input id="folder" type="text" placeholder="예: D:\상담 녹음  — 경로를 붙여 넣거나 [찾아보기]를 누르세요" spellcheck="false">
+      <button id="browse" class="ghost">📁 찾아보기</button>
+      <button id="load">불러오기</button>
+    </div>
+    <label class="check"><input id="recursive" type="checkbox" checked> 하위 폴더의 녹음도 함께</label>
+
+    <div id="listWrap" hidden>
+      <div class="listHead">
+        <span id="summary"></span>
+        <span class="btns">
+          <button class="mini" data-sel="all">모두 고르기</button>
+          <button class="mini" data-sel="new">새 파일만</button>
+          <button class="mini" data-sel="none">모두 빼기</button>
+        </span>
+      </div>
+      <div class="tableBox">
+        <table>
+          <thead><tr><th class="c"></th><th>파일 이름</th><th class="r">길이</th><th>녹음 시각</th><th>상태</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 설정 -->
+  <section class="card" id="step2">
+    <h2><span class="num">2</span> 설정</h2>
+
+    <div class="field">
+      <div class="label">낱말 힌트 <small>녹음에 자주 나올 말을 알려 주면 그 낱말을 더 잘 알아듣습니다</small></div>
+      <div class="pills" id="promptKinds"></div>
+      <textarea id="prompt" rows="2" spellcheck="false" placeholder="힌트 없이 받아씁니다. 자주 나올 이름·낱말을 직접 적어도 됩니다."></textarea>
+      <p class="hint">💡 녹음과 맞지 않는 힌트는 오히려 엉뚱한 낱말로 끌려가게 합니다. 잘 모르겠으면 「없음」이 안전합니다.</p>
+    </div>
+
+    <div class="field">
+      <div class="label">정확도와 속도</div>
+      <div class="pills" id="models"></div>
+    </div>
+
+    <div class="field">
+      <div class="label">엑셀 저장 위치</div>
+      <input id="xlsx" type="text" spellcheck="false" placeholder="폴더를 불러오면 저절로 채워집니다">
+      <label class="check"><input id="skipDone" type="checkbox" checked> 이미 받아쓴 녹음은 건너뛰기 <small>(받아쓴 글은 그대로 엑셀에 들어갑니다)</small></label>
+    </div>
+
+    <button id="start" class="primary" disabled>▶ 받아쓰기 시작</button>
+  </section>
+
+  <!-- ③ 진행과 결과 -->
+  <section class="card" id="step3" hidden>
+    <h2><span class="num">3</span> <span id="phaseTitle">받아쓰는 중</span></h2>
+    <div class="bigbar"><div id="barAll"></div></div>
+    <div class="stats"><span id="countText"></span><span id="etaText"></span></div>
+
+    <div id="nowBox">
+      <div class="now"><b id="nowName"></b> <span id="nowPos"></span></div>
+      <div class="smallbar"><div id="barNow"></div></div>
+      <div id="recent" class="recent"></div>
+    </div>
+
+    <p id="message" class="message"></p>
+
+    <div class="row end">
+      <button id="stop" class="warn">⏸ 멈추기</button>
+      <button id="openXlsx" class="primary" hidden>📊 엑셀 열기</button>
+      <button id="openDir" class="ghost" hidden>📂 폴더 열기</button>
+      <button id="again" class="ghost" hidden>처음으로</button>
+    </div>
+  </section>
+</main>
+
+<div id="toast" hidden></div>
+
+<footer>
+  © 2026 티쳐무 · 모든 권리 보유 — 기계가 받아쓴 글이라 틀린 낱말이 있을 수 있고, 누가 말했는지는 가르지 않습니다.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

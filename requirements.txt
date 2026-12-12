@@ -1,0 +1,4 @@
+faster-whisper==1.2.1
+# av 19 는 faster-whisper 1.2.1 이 쓰는 metadata_errors 옵션을 지워서 받아쓰기가 죽는다 — 18 줄기(18.1.1)에 묶어 둔다. 18.1.0 은 메모리 결함으로 회수됐다
+av==18.1.1
+openpyxl==3.1.5

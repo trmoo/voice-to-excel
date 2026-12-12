@@ -1,0 +1,9 @@
+.venv/
+models/
+__pycache__/
+CLAUDE.md
+*.xlsx
+받아쓰기_글/
+*.m4a
+*.mp3
+*.wav
